@@ -1,6 +1,6 @@
 {
   "name": "@framefx/core",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Core motion design tokens, utilities, and components for Remotion",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
