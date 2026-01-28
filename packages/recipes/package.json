@@ -1,0 +1,52 @@
+{
+  "name": "@framefx/recipes",
+  "version": "0.1.0",
+  "description": "Production-ready compositions and recipe components for Remotion",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "remotion": "^4.0.0",
+    "@framefx/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@framefx/core": "workspace:*",
+    "react": "^18.3.0",
+    "remotion": "^4.0.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/framefx/framefx",
+    "directory": "packages/recipes"
+  },
+  "keywords": [
+    "remotion",
+    "animation",
+    "motion",
+    "video",
+    "recipes",
+    "compositions",
+    "lower-third",
+    "title-card",
+    "charts"
+  ]
+}
