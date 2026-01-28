@@ -12,27 +12,26 @@ import {
 
 /**
  * DataViz — Demonstrates data visualization components from @framefx/recipes.
- *
- * Showcases:
- * - BarChart: animated vertical bar chart
- * - LineChart: animated line graph with data points
- * - PieChart: animated pie / donut chart
- * - ProgressBar: horizontal progress indicator
- * - Stat: animated statistic with label
- * - Countdown: countdown timer display
  */
 
-const LABEL_STYLE: React.CSSProperties = {
+const SCENE = 90;
+
+const LABEL: React.CSSProperties = {
   position: 'absolute',
-  top: 32,
-  left: 48,
-  fontSize: 24,
+  top: 40,
+  left: 0,
+  right: 0,
+  textAlign: 'center',
+  fontSize: 14,
   fontWeight: 500,
-  color: '#94A3B8',
+  letterSpacing: '0.2em',
+  textTransform: 'uppercase',
+  color: '#64748B',
   fontFamily: 'Inter, system-ui, sans-serif',
+  zIndex: 10,
 };
 
-const CENTER_STYLE: React.CSSProperties = {
+const CENTER: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
@@ -45,9 +44,9 @@ export const DataViz: React.FC = () => {
     <MographProvider>
       <AbsoluteFill style={{ backgroundColor: '#0F172A' }}>
         {/* ── Scene 1: BarChart ── */}
-        <Sequence from={0} durationInFrames={90}>
-          <AbsoluteFill style={CENTER_STYLE}>
-            <div style={LABEL_STYLE}>BarChart</div>
+        <Sequence from={0} durationInFrames={SCENE}>
+          <AbsoluteFill style={CENTER}>
+            <div style={LABEL}>01 / BarChart</div>
             <BarChart
               data={[
                 { label: 'Q1', value: 42, color: '#3B82F6' },
@@ -55,16 +54,17 @@ export const DataViz: React.FC = () => {
                 { label: 'Q3', value: 55, color: '#EC4899' },
                 { label: 'Q4', value: 89, color: '#10B981' },
               ]}
-              width={800}
-              height={400}
+              barHeight={48}
+              gap={24}
+              style={{ width: 800 }}
             />
           </AbsoluteFill>
         </Sequence>
 
         {/* ── Scene 2: LineChart ── */}
-        <Sequence from={90} durationInFrames={90}>
-          <AbsoluteFill style={CENTER_STYLE}>
-            <div style={LABEL_STYLE}>LineChart</div>
+        <Sequence from={SCENE} durationInFrames={SCENE}>
+          <AbsoluteFill style={CENTER}>
+            <div style={LABEL}>02 / LineChart</div>
             <LineChart
               data={[
                 { x: 0, y: 20 },
@@ -84,9 +84,9 @@ export const DataViz: React.FC = () => {
         </Sequence>
 
         {/* ── Scene 3: PieChart ── */}
-        <Sequence from={180} durationInFrames={90}>
-          <AbsoluteFill style={CENTER_STYLE}>
-            <div style={LABEL_STYLE}>PieChart</div>
+        <Sequence from={SCENE * 2} durationInFrames={SCENE}>
+          <AbsoluteFill style={CENTER}>
+            <div style={LABEL}>03 / PieChart</div>
             <PieChart
               data={[
                 { label: 'React', value: 45, color: '#61DAFB' },
@@ -94,75 +94,52 @@ export const DataViz: React.FC = () => {
                 { label: 'Angular', value: 20, color: '#DD0031' },
                 { label: 'Svelte', value: 10, color: '#FF3E00' },
               ]}
-              width={400}
-              height={400}
+              size={400}
               animation="expand"
             />
           </AbsoluteFill>
         </Sequence>
 
-        {/* ── Scene 4: ProgressBar + Stat ── */}
-        <Sequence from={270} durationInFrames={90}>
+        {/* ── Scene 4: Stats + Progress ── */}
+        <Sequence from={SCENE * 3} durationInFrames={SCENE}>
           <AbsoluteFill
             style={{
-              ...CENTER_STYLE,
+              ...CENTER,
               flexDirection: 'column',
               gap: 48,
               padding: '0 200px',
             }}
           >
-            <div style={LABEL_STYLE}>ProgressBar + Stat</div>
+            <div style={LABEL}>04 / Stat + ProgressBar</div>
 
-            {/* Stats row */}
             <div style={{ display: 'flex', gap: 80 }}>
-              <Stat
-                value={2847}
-                label="Downloads"
-                prefix=""
-                style={{ color: '#3B82F6' }}
-              />
-              <Stat
-                value={99.9}
-                label="Uptime"
-                suffix="%"
-                style={{ color: '#10B981' }}
-              />
-              <Stat
-                value={4.8}
-                label="Rating"
-                suffix="/5"
-                style={{ color: '#F59E0B' }}
-              />
+              <Stat value={2847} label="Downloads" valueColor="#3B82F6" />
+              <Stat value={99.9} label="Uptime" suffix="%" decimals={1} valueColor="#10B981" />
+              <Stat value={4.8} label="Rating" suffix="/5" decimals={1} valueColor="#F59E0B" />
             </div>
 
-            {/* Progress bars */}
-            <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 24 }}>
-              <ProgressBar
-                progress={0.85}
-                label="Build Progress"
-                color="#3B82F6"
-                height={16}
-              />
-              <ProgressBar
-                progress={0.62}
-                label="Test Coverage"
-                color="#10B981"
-                height={16}
-              />
-              <ProgressBar
-                progress={0.41}
-                label="Bundle Size"
-                color="#F59E0B"
-                height={16}
-              />
+            <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 20 }}>
+              {[
+                { label: 'Build Progress', progress: 0.85, color: '#3B82F6' },
+                { label: 'Test Coverage', progress: 0.62, color: '#10B981' },
+                { label: 'Bundle Size', progress: 0.41, color: '#F59E0B' },
+              ].map(({ label, progress, color }) => (
+                <div key={label}>
+                  <div style={{ fontSize: 14, color: '#64748B', marginBottom: 8 }}>{label}</div>
+                  <div style={{ height: 12, backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 6, overflow: 'hidden' }}>
+                    <div style={{ height: '100%', width: `${progress * 100}%`, backgroundColor: color, borderRadius: 6 }} />
+                  </div>
+                </div>
+              ))}
             </div>
+            <ProgressBar progress={0.75} color="#3B82F6" height={4} />
           </AbsoluteFill>
         </Sequence>
 
         {/* ── Scene 5: Countdown ── */}
-        <Sequence from={360} durationInFrames={90}>
-          <AbsoluteFill style={CENTER_STYLE}>
-            <div style={LABEL_STYLE}>Countdown</div>
+        <Sequence from={SCENE * 4} durationInFrames={SCENE}>
+          <AbsoluteFill style={CENTER}>
+            <div style={LABEL}>05 / Countdown</div>
             <Countdown
               from={10}
               style={{

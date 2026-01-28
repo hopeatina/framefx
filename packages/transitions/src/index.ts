@@ -23,4 +23,8 @@ export type { CubeProps } from './presentations/cube';
 
 // Timing Presets
 export { timingPresets, timing } from './presets';
-export type { TransitionTiming, TimingPreset } from './presets';
+export type { TimingPreset } from './presets';
+
+// Timing Functions (Remotion-compatible TransitionTiming)
+export { smooth, snappy, dramatic, springy } from './timing';
+export type { TransitionTiming } from './timing';

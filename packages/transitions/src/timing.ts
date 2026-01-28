@@ -9,16 +9,19 @@ export interface TimingOptions {
   durationInFrames?: number;
 }
 
+/**
+ * Remotion-compatible transition timing interface.
+ *
+ * Remotion's TransitionSeries calls getProgress with an object { frame, fps }.
+ */
 export interface TransitionTiming {
   /** Returns the duration of the transition in frames. */
   getDurationInFrames: (opts: { fps: number }) => number;
   /**
    * Returns the eased progress for a given frame within the transition.
-   * @param frame - current frame within the transition (0-based)
-   * @param durationInFrames - total transition duration in frames
-   * @returns progress value between 0 and 1
+   * Remotion passes { frame, fps } as a single object argument.
    */
-  getProgress: (frame: number, durationInFrames: number) => number;
+  getProgress: (opts: { frame: number; fps: number }) => number;
 }
 
 // ---------------------------------------------------------------------------
@@ -36,8 +39,8 @@ export function smooth(opts?: SmoothOptions): TransitionTiming {
 
   return {
     getDurationInFrames: () => baseDuration,
-    getProgress: (frame: number, durationInFrames: number) => {
-      return interpolate(frame, [0, durationInFrames - 1], [0, 1], {
+    getProgress: ({ frame }) => {
+      return interpolate(frame, [0, Math.max(baseDuration - 1, 1)], [0, 1], {
         easing: Easing.inOut(Easing.ease),
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp',
@@ -61,8 +64,8 @@ export function snappy(opts?: SnappyOptions): TransitionTiming {
 
   return {
     getDurationInFrames: () => baseDuration,
-    getProgress: (frame: number, durationInFrames: number) => {
-      return interpolate(frame, [0, durationInFrames - 1], [0, 1], {
+    getProgress: ({ frame }) => {
+      return interpolate(frame, [0, Math.max(baseDuration - 1, 1)], [0, 1], {
         easing: Easing.out(Easing.exp),
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp',
@@ -86,8 +89,8 @@ export function dramatic(opts?: DramaticOptions): TransitionTiming {
 
   return {
     getDurationInFrames: () => baseDuration,
-    getProgress: (frame: number, durationInFrames: number) => {
-      return interpolate(frame, [0, durationInFrames - 1], [0, 1], {
+    getProgress: ({ frame }) => {
+      return interpolate(frame, [0, Math.max(baseDuration - 1, 1)], [0, 1], {
         easing: Easing.inOut(Easing.cubic),
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp',
@@ -126,8 +129,8 @@ export function springy(opts?: SpringyOptions): TransitionTiming {
 
   return {
     getDurationInFrames: () => baseDuration,
-    getProgress: (frame: number, durationInFrames: number) => {
-      return interpolate(frame, [0, durationInFrames - 1], [0, 1], {
+    getProgress: ({ frame }) => {
+      return interpolate(frame, [0, Math.max(baseDuration - 1, 1)], [0, 1], {
         easing: backEasing,
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp',

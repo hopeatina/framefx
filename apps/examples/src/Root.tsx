@@ -18,6 +18,7 @@ import { StudioIntegration } from './compositions/StudioIntegration';
 const FPS = 30;
 const WIDTH = 1920;
 const HEIGHT = 1080;
+const SCENE = 90; // standard scene duration (3s)
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -25,7 +26,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="BasicMotion"
         component={BasicMotion}
-        durationInFrames={10 * FPS}
+        durationInFrames={SCENE * 5}
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}
@@ -33,7 +34,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="TransitionShowcase"
         component={TransitionShowcase}
-        durationInFrames={15 * FPS}
+        durationInFrames={11 * 60 - 10 * 20}
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}
@@ -41,7 +42,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="TextAnimations"
         component={TextAnimations}
-        durationInFrames={12 * FPS}
+        durationInFrames={SCENE * 7}
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}
@@ -49,7 +50,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="DataViz"
         component={DataViz}
-        durationInFrames={12 * FPS}
+        durationInFrames={SCENE * 5}
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}
@@ -57,7 +58,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="VisualEffects"
         component={VisualEffects}
-        durationInFrames={10 * FPS}
+        durationInFrames={SCENE * 6}
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}
@@ -65,7 +66,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="LayoutDemo"
         component={LayoutDemo}
-        durationInFrames={10 * FPS}
+        durationInFrames={SCENE * 5}
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}
@@ -73,7 +74,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="StudioIntegration"
         component={StudioIntegration}
-        durationInFrames={8 * FPS}
+        durationInFrames={SCENE * 3}
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}

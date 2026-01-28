@@ -1,6 +1,6 @@
 {
   "name": "@framefx/text",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Typography primitives and animated text for Remotion",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

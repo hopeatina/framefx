@@ -144,7 +144,7 @@ export function bezierToEasing(
 }
 
 function sampleCurve(t: number, a: number, b: number): number {
-  return ((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t * (3 * a) + (3 * a) * t;
+  return ((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t * t + (3 * a) * t;
 }
 
 function sampleDerivative(t: number, a: number, b: number): number {

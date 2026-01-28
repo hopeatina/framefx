@@ -12,26 +12,22 @@ import {
   glitch,
   morph,
   cube,
-  timing,
+  smooth,
 } from '@framefx/transitions';
 import { MographProvider } from '@framefx/core';
 
 /**
  * TransitionShowcase — Demonstrates all transition presentations from @framefx/transitions.
- *
- * Uses Remotion's TransitionSeries to chain ten different scene transitions:
- * crossfade, wipe, push, iris, zoom, flip, blur, glitch, morph, and cube.
- *
- * Each slide has a distinct color and label so the transition effect is visible.
  */
 
 interface SlideProps {
   label: string;
   color: string;
   sublabel: string;
+  number: string;
 }
 
-const Slide: React.FC<SlideProps> = ({ label, color, sublabel }) => (
+const Slide: React.FC<SlideProps> = ({ label, color, sublabel, number }) => (
   <AbsoluteFill
     style={{
       backgroundColor: color,
@@ -44,6 +40,22 @@ const Slide: React.FC<SlideProps> = ({ label, color, sublabel }) => (
   >
     <div
       style={{
+        position: 'absolute',
+        top: 40,
+        left: 0,
+        right: 0,
+        textAlign: 'center',
+        fontSize: 14,
+        fontWeight: 500,
+        letterSpacing: '0.2em',
+        textTransform: 'uppercase',
+        color: 'rgba(255, 255, 255, 0.5)',
+      }}
+    >
+      {number}
+    </div>
+    <div
+      style={{
         fontSize: 72,
         fontWeight: 700,
         color: '#FFFFFF',
@@ -54,10 +66,11 @@ const Slide: React.FC<SlideProps> = ({ label, color, sublabel }) => (
     </div>
     <div
       style={{
-        fontSize: 28,
+        fontSize: 24,
         fontWeight: 400,
-        color: 'rgba(255,255,255,0.8)',
+        color: 'rgba(255,255,255,0.7)',
         marginTop: 16,
+        letterSpacing: '0.05em',
       }}
     >
       {sublabel}
@@ -65,106 +78,96 @@ const Slide: React.FC<SlideProps> = ({ label, color, sublabel }) => (
   </AbsoluteFill>
 );
 
-const DURATION = 30; // frames per slide
-const TRANSITION_FRAMES = 15;
+const DURATION = 60;
+const TRANSITION_FRAMES = 20;
 
 export const TransitionShowcase: React.FC = () => {
   return (
     <MographProvider>
       <TransitionSeries>
-        {/* Slide 1 -> Crossfade */}
         <TransitionSeries.Sequence durationInFrames={DURATION}>
-          <Slide label="Crossfade" color="#1E40AF" sublabel="Smooth opacity blend" />
+          <Slide number="01" label="Crossfade" color="#1E40AF" sublabel="Smooth opacity blend" />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={crossfade()}
-          timing={timing('smooth', TRANSITION_FRAMES)}
+          timing={smooth({ durationInFrames: TRANSITION_FRAMES })}
         />
 
-        {/* Slide 2 -> Wipe */}
         <TransitionSeries.Sequence durationInFrames={DURATION}>
-          <Slide label="Wipe" color="#7C3AED" sublabel="Directional reveal" />
+          <Slide number="02" label="Wipe" color="#7C3AED" sublabel="Directional reveal" />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={wipe({ direction: 'left' })}
-          timing={timing('smooth', TRANSITION_FRAMES)}
+          timing={smooth({ durationInFrames: TRANSITION_FRAMES })}
         />
 
-        {/* Slide 3 -> Push */}
         <TransitionSeries.Sequence durationInFrames={DURATION}>
-          <Slide label="Push" color="#DB2777" sublabel="Slides both scenes" />
+          <Slide number="03" label="Push" color="#DB2777" sublabel="Slides both scenes" />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
-          presentation={push({ direction: 'from-left' })}
-          timing={timing('smooth', TRANSITION_FRAMES)}
+          presentation={push({ direction: 'left' })}
+          timing={smooth({ durationInFrames: TRANSITION_FRAMES })}
         />
 
-        {/* Slide 4 -> Iris */}
         <TransitionSeries.Sequence durationInFrames={DURATION}>
-          <Slide label="Iris" color="#059669" sublabel="Circular reveal" />
+          <Slide number="04" label="Iris" color="#059669" sublabel="Circular reveal" />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={iris()}
-          timing={timing('smooth', TRANSITION_FRAMES)}
+          timing={smooth({ durationInFrames: TRANSITION_FRAMES })}
         />
 
-        {/* Slide 5 -> Zoom */}
         <TransitionSeries.Sequence durationInFrames={DURATION}>
-          <Slide label="Zoom" color="#D97706" sublabel="Scale transition" />
+          <Slide number="05" label="Zoom" color="#D97706" sublabel="Scale transition" />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={zoom()}
-          timing={timing('smooth', TRANSITION_FRAMES)}
+          timing={smooth({ durationInFrames: TRANSITION_FRAMES })}
         />
 
-        {/* Slide 6 -> Flip */}
         <TransitionSeries.Sequence durationInFrames={DURATION}>
-          <Slide label="Flip" color="#0891B2" sublabel="3D card flip" />
+          <Slide number="06" label="Flip" color="#0891B2" sublabel="3D card flip" />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={flip()}
-          timing={timing('smooth', TRANSITION_FRAMES)}
+          timing={smooth({ durationInFrames: TRANSITION_FRAMES })}
         />
 
-        {/* Slide 7 -> Blur */}
         <TransitionSeries.Sequence durationInFrames={DURATION}>
-          <Slide label="Blur" color="#4F46E5" sublabel="Defocus transition" />
+          <Slide number="07" label="Blur" color="#4F46E5" sublabel="Defocus transition" />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={blurTransition()}
-          timing={timing('smooth', TRANSITION_FRAMES)}
+          timing={smooth({ durationInFrames: TRANSITION_FRAMES })}
         />
 
-        {/* Slide 8 -> Glitch */}
         <TransitionSeries.Sequence durationInFrames={DURATION}>
-          <Slide label="Glitch" color="#DC2626" sublabel="Digital distortion" />
+          <Slide number="08" label="Glitch" color="#DC2626" sublabel="Digital distortion" />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={glitch()}
-          timing={timing('smooth', TRANSITION_FRAMES)}
+          timing={smooth({ durationInFrames: TRANSITION_FRAMES })}
         />
 
-        {/* Slide 9 -> Morph */}
         <TransitionSeries.Sequence durationInFrames={DURATION}>
-          <Slide label="Morph" color="#7C3AED" sublabel="Shape morphing" />
+          <Slide number="09" label="Morph" color="#7C3AED" sublabel="Shape morphing" />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={morph()}
-          timing={timing('smooth', TRANSITION_FRAMES)}
+          timing={smooth({ durationInFrames: TRANSITION_FRAMES })}
         />
 
-        {/* Slide 10 -> Cube */}
         <TransitionSeries.Sequence durationInFrames={DURATION}>
-          <Slide label="Cube" color="#0D9488" sublabel="3D cube rotation" />
+          <Slide number="10" label="Cube" color="#0D9488" sublabel="3D cube rotation" />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={cube()}
-          timing={timing('smooth', TRANSITION_FRAMES)}
+          timing={smooth({ durationInFrames: TRANSITION_FRAMES })}
         />
 
-        {/* Final slide */}
         <TransitionSeries.Sequence durationInFrames={DURATION}>
           <Slide
+            number=""
             label="All Transitions"
             color="#1E293B"
             sublabel="@framefx/transitions"

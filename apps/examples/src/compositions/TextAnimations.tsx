@@ -14,29 +14,26 @@ import {
 
 /**
  * TextAnimations — Demonstrates all text components from @framefx/text.
- *
- * Showcases:
- * - AnimatedText: simple animated text entry
- * - SplitText: per-character / per-word animation
- * - Counter: animated number counting
- * - Typewriter: typing effect
- * - TextReveal: directional text reveal
- * - Subtitle: timed subtitle overlay
- * - FontLoader: loading custom Google Fonts
- * - FitText: auto-sizing text to fit a container
  */
 
-const LABEL_STYLE: React.CSSProperties = {
+const SCENE = 90;
+
+const LABEL: React.CSSProperties = {
   position: 'absolute',
-  top: 32,
-  left: 48,
-  fontSize: 24,
+  top: 40,
+  left: 0,
+  right: 0,
+  textAlign: 'center',
+  fontSize: 14,
   fontWeight: 500,
-  color: '#94A3B8',
+  letterSpacing: '0.2em',
+  textTransform: 'uppercase',
+  color: '#64748B',
   fontFamily: 'Inter, system-ui, sans-serif',
+  zIndex: 10,
 };
 
-const CENTER_STYLE: React.CSSProperties = {
+const CENTER: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
@@ -51,61 +48,64 @@ export const TextAnimations: React.FC = () => {
       <AbsoluteFill style={{ backgroundColor: '#0F172A' }}>
         <FontLoader
           fonts={[
-            { family: 'Inter', weight: '400;500;600;700' },
-            { family: 'Playfair Display', weight: '700' },
+            { family: 'Inter', weights: [400, 500, 600, 700] },
+            { family: 'Playfair Display', weights: [700] },
           ]}
-        />
+        >{null}</FontLoader>
 
         {/* ── Scene 1: AnimatedText ── */}
-        <Sequence from={0} durationInFrames={60}>
-          <AbsoluteFill style={CENTER_STYLE}>
-            <div style={LABEL_STYLE}>AnimatedText</div>
+        <Sequence from={0} durationInFrames={SCENE}>
+          <AbsoluteFill style={CENTER}>
+            <div style={LABEL}>01 / AnimatedText</div>
             <AnimatedText
-              text="Hello, FrameFX!"
-              animation="fadeIn"
+              animation="fade"
               style={{ fontSize: 64, fontWeight: 700 }}
-            />
+            >
+              Hello, FrameFX!
+            </AnimatedText>
           </AbsoluteFill>
         </Sequence>
 
         {/* ── Scene 2: SplitText by character ── */}
-        <Sequence from={60} durationInFrames={60}>
-          <AbsoluteFill style={CENTER_STYLE}>
-            <div style={LABEL_STYLE}>SplitText (by character)</div>
+        <Sequence from={SCENE} durationInFrames={SCENE}>
+          <AbsoluteFill style={CENTER}>
+            <div style={LABEL}>02 / SplitText (Character)</div>
             <SplitText
-              text="Character Split"
-              splitBy="character"
-              animation="fadeUp"
+              by="char"
+              animation="fade-up"
               style={{ fontSize: 56, fontWeight: 600 }}
-            />
+            >
+              Character Split
+            </SplitText>
           </AbsoluteFill>
         </Sequence>
 
         {/* ── Scene 3: SplitText by word ── */}
-        <Sequence from={120} durationInFrames={60}>
-          <AbsoluteFill style={CENTER_STYLE}>
-            <div style={LABEL_STYLE}>SplitText (by word)</div>
+        <Sequence from={SCENE * 2} durationInFrames={SCENE}>
+          <AbsoluteFill style={CENTER}>
+            <div style={LABEL}>03 / SplitText (Word)</div>
             <SplitText
-              text="Each Word Animates Individually"
-              splitBy="word"
-              animation="fadeUp"
+              by="word"
+              animation="fade-up"
               style={{ fontSize: 48, fontWeight: 600 }}
-            />
+            >
+              Each Word Animates Individually
+            </SplitText>
           </AbsoluteFill>
         </Sequence>
 
         {/* ── Scene 4: Counter ── */}
-        <Sequence from={180} durationInFrames={60}>
-          <AbsoluteFill style={CENTER_STYLE}>
-            <div style={LABEL_STYLE}>Counter</div>
-            <div style={{ display: 'flex', gap: 64, alignItems: 'flex-end' }}>
+        <Sequence from={SCENE * 3} durationInFrames={SCENE}>
+          <AbsoluteFill style={CENTER}>
+            <div style={LABEL}>04 / Counter</div>
+            <div style={{ display: 'flex', gap: 80, alignItems: 'flex-end' }}>
               <div style={{ textAlign: 'center' }}>
                 <Counter
                   from={0}
                   to={1000}
                   style={{ fontSize: 72, fontWeight: 700, color: '#3B82F6' }}
                 />
-                <div style={{ fontSize: 20, color: '#94A3B8', marginTop: 8 }}>
+                <div style={{ fontSize: 18, color: '#64748B', marginTop: 8 }}>
                   Users
                 </div>
               </div>
@@ -113,10 +113,11 @@ export const TextAnimations: React.FC = () => {
                 <Counter
                   from={0}
                   to={99.9}
-                  format="percentage"
+                  decimals={1}
+                  format="percent"
                   style={{ fontSize: 72, fontWeight: 700, color: '#10B981' }}
                 />
-                <div style={{ fontSize: 20, color: '#94A3B8', marginTop: 8 }}>
+                <div style={{ fontSize: 18, color: '#64748B', marginTop: 8 }}>
                   Uptime
                 </div>
               </div>
@@ -125,9 +126,9 @@ export const TextAnimations: React.FC = () => {
         </Sequence>
 
         {/* ── Scene 5: Typewriter ── */}
-        <Sequence from={240} durationInFrames={60}>
-          <AbsoluteFill style={CENTER_STYLE}>
-            <div style={LABEL_STYLE}>Typewriter</div>
+        <Sequence from={SCENE * 4} durationInFrames={SCENE}>
+          <AbsoluteFill style={CENTER}>
+            <div style={LABEL}>05 / Typewriter</div>
             <Typewriter
               text="The quick brown fox jumps over the lazy dog."
               style={{
@@ -143,9 +144,9 @@ export const TextAnimations: React.FC = () => {
         </Sequence>
 
         {/* ── Scene 6: TextReveal ── */}
-        <Sequence from={300} durationInFrames={60}>
-          <AbsoluteFill style={CENTER_STYLE}>
-            <div style={LABEL_STYLE}>TextReveal</div>
+        <Sequence from={SCENE * 5} durationInFrames={SCENE}>
+          <AbsoluteFill style={CENTER}>
+            <div style={LABEL}>06 / TextReveal</div>
             <TextReveal
               text="Revealed from Below"
               direction="up"
@@ -155,14 +156,14 @@ export const TextAnimations: React.FC = () => {
         </Sequence>
 
         {/* ── Scene 7: FitText ── */}
-        <Sequence from={360} durationInFrames={60}>
-          <AbsoluteFill style={CENTER_STYLE}>
-            <div style={LABEL_STYLE}>FitText</div>
-            <FadeIn duration="normal">
+        <Sequence from={SCENE * 6} durationInFrames={SCENE}>
+          <AbsoluteFill style={CENTER}>
+            <div style={LABEL}>07 / FitText</div>
+            <FadeIn duration="slower" ease="easeInOut" style={CENTER}>
               <div
                 style={{
                   width: 800,
-                  border: '2px dashed rgba(148, 163, 184, 0.3)',
+                  border: '2px dashed rgba(148, 163, 184, 0.2)',
                   borderRadius: 16,
                   padding: 32,
                 }}
@@ -175,24 +176,25 @@ export const TextAnimations: React.FC = () => {
           </AbsoluteFill>
         </Sequence>
 
-        {/* ── Scene 8: Subtitle ── */}
-        <Sequence from={0} durationInFrames={360}>
+        {/* ── Subtitle overlay ── */}
+        <Sequence from={0} durationInFrames={SCENE * 7}>
           <Subtitle
             entries={[
-              { startFrame: 0, endFrame: 55, text: 'AnimatedText fades in smoothly' },
-              { startFrame: 60, endFrame: 115, text: 'Characters animate one by one' },
-              { startFrame: 120, endFrame: 175, text: 'Words can also be split apart' },
-              { startFrame: 180, endFrame: 235, text: 'Numbers count up with easing' },
-              { startFrame: 240, endFrame: 295, text: 'Typewriter effect types each character' },
-              { startFrame: 300, endFrame: 355, text: 'TextReveal slides text into view' },
+              { startFrame: 0, endFrame: SCENE - 5, text: 'AnimatedText fades in smoothly' },
+              { startFrame: SCENE, endFrame: SCENE * 2 - 5, text: 'Characters animate one by one' },
+              { startFrame: SCENE * 2, endFrame: SCENE * 3 - 5, text: 'Words can also be split apart' },
+              { startFrame: SCENE * 3, endFrame: SCENE * 4 - 5, text: 'Numbers count up with easing' },
+              { startFrame: SCENE * 4, endFrame: SCENE * 5 - 5, text: 'Typewriter effect types each character' },
+              { startFrame: SCENE * 5, endFrame: SCENE * 6 - 5, text: 'TextReveal slides text into view' },
+              { startFrame: SCENE * 6, endFrame: SCENE * 7 - 5, text: 'FitText scales to fill its container' },
             ]}
-            style={{
-              fontSize: 24,
-              backgroundColor: 'rgba(0, 0, 0, 0.7)',
+            fontSize={22}
+            backgroundOpacity={0.7}
+            position="bottom"
+            textStyle={{
               padding: '8px 24px',
               borderRadius: 8,
             }}
-            position="bottom"
           />
         </Sequence>
       </AbsoluteFill>

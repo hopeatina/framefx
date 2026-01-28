@@ -1,39 +1,35 @@
 import React from 'react';
 import { AbsoluteFill, Sequence } from 'remotion';
-import { MographProvider, FadeIn, Motion, defaultTokens } from '@framefx/core';
+import { z } from 'zod';
+import { MographProvider, FadeIn, Motion } from '@framefx/core';
 import {
   useStudioTokens,
-  useTokenControls,
-  presets,
   getPreset,
   defineComposition,
 } from '@framefx/studio';
 
 /**
  * StudioIntegration — Demonstrates @framefx/studio features.
- *
- * Showcases:
- * - useStudioTokens: override motion tokens via Remotion Studio props panel
- * - useTokenControls: expose token controls in the Studio UI
- * - presets: built-in motion presets (e.g., "cinematic", "energetic")
- * - defineComposition: typed composition configuration helper
- *
- * This composition is designed to work with the Remotion Studio props panel.
- * When running `remotion studio`, users can tweak tokens in real time.
  */
 
-const LABEL_STYLE: React.CSSProperties = {
+const SCENE = 90;
+
+const LABEL: React.CSSProperties = {
   position: 'absolute',
-  top: 32,
-  left: 48,
-  fontSize: 24,
+  top: 40,
+  left: 0,
+  right: 0,
+  textAlign: 'center',
+  fontSize: 14,
   fontWeight: 500,
-  color: '#94A3B8',
+  letterSpacing: '0.2em',
+  textTransform: 'uppercase',
+  color: '#64748B',
   fontFamily: 'Inter, system-ui, sans-serif',
   zIndex: 10,
 };
 
-const CENTER_STYLE: React.CSSProperties = {
+const CENTER: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
@@ -42,7 +38,7 @@ const CENTER_STYLE: React.CSSProperties = {
   color: '#FFFFFF',
 };
 
-const CARD_STYLE: React.CSSProperties = {
+const CARD: React.CSSProperties = {
   backgroundColor: 'rgba(255, 255, 255, 0.05)',
   border: '1px solid rgba(255, 255, 255, 0.1)',
   borderRadius: 16,
@@ -50,46 +46,25 @@ const CARD_STYLE: React.CSSProperties = {
   textAlign: 'center' as const,
 };
 
-/**
- * Example of defineComposition — declares a composition with typed props
- * and studio-friendly schema metadata.
- */
 const studioConfig = defineComposition({
   id: 'StudioIntegration',
   width: 1920,
   height: 1080,
   fps: 30,
-  durationInFrames: 240,
-  schema: {
-    preset: {
-      type: 'string',
-      default: 'cinematic',
-      description: 'Motion preset to apply',
-    },
-    accentColor: {
-      type: 'string',
-      default: '#3B82F6',
-      description: 'Primary accent color',
-    },
-  },
+  durationInFrames: SCENE * 3,
+  schema: z.object({
+    preset: z.string().default('cinematic'),
+    accentColor: z.string().default('#3B82F6'),
+  }) as any,
 });
 
-/**
- * PresetShowcase — Shows a single preset with its token values.
- */
 const PresetShowcase: React.FC<{
   presetName: string;
   color: string;
 }> = ({ presetName, color }) => {
   const preset = getPreset(presetName as any);
-
   return (
-    <div
-      style={{
-        ...CARD_STYLE,
-        borderColor: `${color}40`,
-      }}
-    >
+    <div style={{ ...CARD, borderColor: `${color}40` }}>
       <div style={{ fontSize: 28, fontWeight: 700, color, marginBottom: 12 }}>
         {presetName}
       </div>
@@ -97,7 +72,7 @@ const PresetShowcase: React.FC<{
         <div
           style={{
             fontSize: 14,
-            color: '#94A3B8',
+            color: '#64748B',
             display: 'flex',
             flexDirection: 'column',
             gap: 4,
@@ -111,18 +86,14 @@ const PresetShowcase: React.FC<{
   );
 };
 
-/**
- * TokenDemoPanel — Demonstrates useStudioTokens override behavior.
- */
 const TokenDemoPanel: React.FC = () => {
-  // useStudioTokens merges Studio prop overrides into the token context.
-  // When running in Remotion Studio, users can adjust these via the props panel.
-  const tokens = useStudioTokens({
-    duration: { fast: 8, normal: 15, slow: 30 },
-  });
+  const tokens = useStudioTokens();
+  const fast = tokens?.duration?.fast ?? 8;
+  const normal = tokens?.duration?.normal ?? 15;
+  const slow = tokens?.duration?.slow ?? 30;
 
   return (
-    <div style={{ ...CARD_STYLE, maxWidth: 600 }}>
+    <div style={{ ...CARD, maxWidth: 600 }}>
       <div style={{ fontSize: 24, fontWeight: 700, marginBottom: 16, color: '#3B82F6' }}>
         useStudioTokens
       </div>
@@ -147,7 +118,7 @@ const TokenDemoPanel: React.FC = () => {
         </div>
         <div style={{ color: '#7DD3FC' }}>{'});'}</div>
         <div style={{ marginTop: 8, color: '#6EE7B7' }}>
-          {`// Active: fast=${tokens.duration.fast}, normal=${tokens.duration.normal}, slow=${tokens.duration.slow}`}
+          {`// Active: fast=${fast}, normal=${normal}, slow=${slow}`}
         </div>
       </div>
     </div>
@@ -159,19 +130,19 @@ export const StudioIntegration: React.FC = () => {
     <MographProvider>
       <AbsoluteFill style={{ backgroundColor: '#0F172A' }}>
         {/* ── Scene 1: useStudioTokens demo ── */}
-        <Sequence from={0} durationInFrames={90}>
-          <AbsoluteFill style={CENTER_STYLE}>
-            <div style={LABEL_STYLE}>useStudioTokens</div>
-            <FadeIn duration="normal">
+        <Sequence from={0} durationInFrames={SCENE}>
+          <AbsoluteFill>
+            <div style={LABEL}>01 / useStudioTokens</div>
+            <FadeIn duration="slower" ease="easeInOut" style={CENTER}>
               <TokenDemoPanel />
             </FadeIn>
           </AbsoluteFill>
         </Sequence>
 
         {/* ── Scene 2: Presets gallery ── */}
-        <Sequence from={90} durationInFrames={90}>
-          <AbsoluteFill style={CENTER_STYLE}>
-            <div style={LABEL_STYLE}>Motion Presets</div>
+        <Sequence from={SCENE} durationInFrames={SCENE}>
+          <AbsoluteFill style={CENTER}>
+            <div style={LABEL}>02 / Motion Presets</div>
             <div
               style={{
                 display: 'flex',
@@ -187,7 +158,7 @@ export const StudioIntegration: React.FC = () => {
                 { name: 'minimal', color: '#94A3B8' },
                 { name: 'playful', color: '#F59E0B' },
               ].map(({ name, color }, i) => (
-                <Motion key={name} enter="fadeIn" delay={i * 5} duration="fast">
+                <Motion key={name} enter="fade" delay={i * 10} duration="slower" ease="easeInOut" fill={false}>
                   <PresetShowcase presetName={name} color={color} />
                 </Motion>
               ))}
@@ -196,11 +167,11 @@ export const StudioIntegration: React.FC = () => {
         </Sequence>
 
         {/* ── Scene 3: defineComposition ── */}
-        <Sequence from={180} durationInFrames={60}>
-          <AbsoluteFill style={CENTER_STYLE}>
-            <div style={LABEL_STYLE}>defineComposition</div>
-            <FadeIn duration="normal">
-              <div style={{ ...CARD_STYLE, maxWidth: 700 }}>
+        <Sequence from={SCENE * 2} durationInFrames={SCENE}>
+          <AbsoluteFill>
+            <div style={LABEL}>03 / defineComposition</div>
+            <FadeIn duration="slower" ease="easeInOut" style={CENTER}>
+              <div style={{ ...CARD, maxWidth: 700 }}>
                 <div
                   style={{
                     fontSize: 24,

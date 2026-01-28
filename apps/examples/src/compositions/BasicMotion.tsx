@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Sequence, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Sequence } from 'remotion';
 import {
   MographProvider,
   FadeIn,
@@ -17,7 +17,9 @@ import {
  * component with stagger to orchestrate multiple elements entering together.
  */
 
-const SECTION_STYLE: React.CSSProperties = {
+const SCENE = 90; // frames per scene (3s at 30fps)
+
+const CENTER: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
@@ -25,26 +27,32 @@ const SECTION_STYLE: React.CSSProperties = {
   color: '#FFFFFF',
 };
 
-const LABEL_STYLE: React.CSSProperties = {
+const LABEL: React.CSSProperties = {
   position: 'absolute',
-  top: 32,
-  left: 48,
-  fontSize: 28,
+  top: 40,
+  left: 0,
+  right: 0,
+  textAlign: 'center',
+  fontSize: 14,
   fontWeight: 500,
-  color: '#94A3B8',
+  letterSpacing: '0.2em',
+  textTransform: 'uppercase',
+  color: '#64748B',
   fontFamily: 'Inter, system-ui, sans-serif',
+  zIndex: 10,
 };
 
-const BOX_STYLE: React.CSSProperties = {
-  width: 200,
-  height: 200,
-  borderRadius: 16,
+const BOX: React.CSSProperties = {
+  width: 220,
+  height: 220,
+  borderRadius: 20,
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  fontSize: 22,
+  fontSize: 20,
   fontWeight: 600,
   fontFamily: 'Inter, system-ui, sans-serif',
+  color: '#FFFFFF',
 };
 
 export const BasicMotion: React.FC = () => {
@@ -52,16 +60,11 @@ export const BasicMotion: React.FC = () => {
     <MographProvider>
       <AbsoluteFill style={{ backgroundColor: '#0F172A' }}>
         {/* ── Scene 1: FadeIn ── */}
-        <Sequence from={0} durationInFrames={60}>
-          <AbsoluteFill style={SECTION_STYLE}>
-            <div style={LABEL_STYLE}>FadeIn</div>
-            <FadeIn duration="normal">
-              <div
-                style={{
-                  ...BOX_STYLE,
-                  backgroundColor: '#3B82F6',
-                }}
-              >
+        <Sequence from={0} durationInFrames={SCENE}>
+          <AbsoluteFill>
+            <div style={LABEL}>01 / FadeIn</div>
+            <FadeIn duration="slower" ease="easeInOut" style={CENTER}>
+              <div style={{ ...BOX, backgroundColor: '#3B82F6' }}>
                 Fade In
               </div>
             </FadeIn>
@@ -69,16 +72,11 @@ export const BasicMotion: React.FC = () => {
         </Sequence>
 
         {/* ── Scene 2: SlideUp ── */}
-        <Sequence from={60} durationInFrames={60}>
-          <AbsoluteFill style={SECTION_STYLE}>
-            <div style={LABEL_STYLE}>SlideUp</div>
-            <SlideUp duration="normal">
-              <div
-                style={{
-                  ...BOX_STYLE,
-                  backgroundColor: '#8B5CF6',
-                }}
-              >
+        <Sequence from={SCENE} durationInFrames={SCENE}>
+          <AbsoluteFill>
+            <div style={LABEL}>02 / SlideUp</div>
+            <SlideUp duration="slower" ease="easeInOut" style={CENTER}>
+              <div style={{ ...BOX, backgroundColor: '#8B5CF6' }}>
                 Slide Up
               </div>
             </SlideUp>
@@ -86,48 +84,28 @@ export const BasicMotion: React.FC = () => {
         </Sequence>
 
         {/* ── Scene 3: SlideRight ── */}
-        <Sequence from={120} durationInFrames={60}>
-          <AbsoluteFill style={SECTION_STYLE}>
-            <div style={LABEL_STYLE}>SlideRight</div>
-            <SlideRight duration="normal">
-              <div
-                style={{
-                  ...BOX_STYLE,
-                  backgroundColor: '#EC4899',
-                }}
-              >
+        <Sequence from={SCENE * 2} durationInFrames={SCENE}>
+          <AbsoluteFill>
+            <div style={LABEL}>03 / SlideRight</div>
+            <SlideRight duration="slower" ease="easeInOut" style={CENTER}>
+              <div style={{ ...BOX, backgroundColor: '#EC4899' }}>
                 Slide Right
               </div>
             </SlideRight>
           </AbsoluteFill>
         </Sequence>
 
-        {/* ── Scene 4: ScaleIn & BlurIn side by side ── */}
-        <Sequence from={180} durationInFrames={60}>
-          <AbsoluteFill
-            style={{
-              ...SECTION_STYLE,
-              gap: 48,
-            }}
-          >
-            <div style={LABEL_STYLE}>ScaleIn + BlurIn</div>
-            <ScaleIn duration="normal">
-              <div
-                style={{
-                  ...BOX_STYLE,
-                  backgroundColor: '#10B981',
-                }}
-              >
+        {/* ── Scene 4: ScaleIn + BlurIn side by side ── */}
+        <Sequence from={SCENE * 3} durationInFrames={SCENE}>
+          <AbsoluteFill style={{ ...CENTER, flexDirection: 'row', gap: 48 }}>
+            <div style={LABEL}>04 / ScaleIn + BlurIn</div>
+            <ScaleIn duration="slower" ease="easeInOut" fill={false}>
+              <div style={{ ...BOX, backgroundColor: '#10B981' }}>
                 Scale In
               </div>
             </ScaleIn>
-            <BlurIn duration="normal">
-              <div
-                style={{
-                  ...BOX_STYLE,
-                  backgroundColor: '#F59E0B',
-                }}
-              >
+            <BlurIn duration="slower" ease="easeInOut" fill={false}>
+              <div style={{ ...BOX, backgroundColor: '#F59E0B' }}>
                 Blur In
               </div>
             </BlurIn>
@@ -135,28 +113,26 @@ export const BasicMotion: React.FC = () => {
         </Sequence>
 
         {/* ── Scene 5: Motion with stagger ── */}
-        <Sequence from={240} durationInFrames={60}>
+        <Sequence from={SCENE * 4} durationInFrames={SCENE}>
           <AbsoluteFill
-            style={{
-              ...SECTION_STYLE,
-              flexDirection: 'column',
-              gap: 24,
-            }}
+            style={{ ...CENTER, flexDirection: 'column', gap: 20 }}
           >
-            <div style={LABEL_STYLE}>Motion with stagger</div>
+            <div style={LABEL}>05 / Motion Stagger</div>
             {['First', 'Second', 'Third', 'Fourth'].map((text, i) => (
               <Motion
                 key={text}
-                enter="slideUp"
-                delay={i * 5}
-                duration="fast"
+                enter="fade-up"
+                delay={i * 10}
+                duration="slower"
+                ease="easeInOut"
+                fill={false}
               >
                 <div
                   style={{
-                    padding: '16px 48px',
+                    padding: '14px 48px',
                     borderRadius: 12,
                     backgroundColor: `hsl(${220 + i * 30}, 70%, 55%)`,
-                    fontSize: 24,
+                    fontSize: 22,
                     fontWeight: 600,
                     color: '#FFFFFF',
                     fontFamily: 'Inter, system-ui, sans-serif',
